@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+
+<h2>Welcome to Secure Vault</h2>
+
+<h3>Add Note</h3>
+<form action="/addnote" method="post">
+    <textarea name="note" rows="4" cols="40" required></textarea><br><br>
+    <button type="submit">Save</button>
+</form>
+
+<h3>Your Notes</h3>
+
+{% if notes %}
+<ul>
+{% for n in notes %}
+    <li>{{ n }}</li>
+{% endfor %}
+</ul>
+{% else %}
+<p>No notes saved yet.</p>
+{% endif %}
+
+<br>
+<a href="/logout">Logout</a>
+
+</body>
+</html>
